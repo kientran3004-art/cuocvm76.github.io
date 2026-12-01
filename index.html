@@ -143,7 +143,7 @@ details.adv summary{cursor:pointer;color:var(--brand);font-weight:500;min-height
     <div class="mark" aria-hidden="true">VM</div>
     <div>
       <h1>Tính cước chuyển phát Văn Minh</h1>
-      <p>Theo bảng cước hiệu lực 21/04/2026 · giá đã gồm VAT</p>
+      <p>Theo bảng cước mới từ 01/12/2026 · giá đã gồm VAT</p>
     </div>
   </header>
 
@@ -270,7 +270,7 @@ details.adv summary{cursor:pointer;color:var(--brand);font-weight:500;min-height
         <p class="hint" id="valHint"></p>
         <div style="display:grid;gap:12px;margin-top:14px">
           <label class="chk" id="boxMart"><input type="checkbox" id="mart"><span>Giao hàng siêu thị (đồng kiểm)</span></label>
-          <label class="chk" id="boxGate" hidden><input type="checkbox" id="gate" checked><span>Phụ thu vé ra vào cửa bến<small>10.000đ/chiếc cho xe đạp điện, xe máy</small></span></label>
+          <label class="chk" id="boxGate" hidden><input type="checkbox" id="gate" checked><span>Phụ thu vé ra vào cửa bến<small>10.000đ/chiếc cho xe máy, xe đạp điện đi hoặc đến Bưu cục Ngọc Hồi (Hà Nội)</small></span></label>
         </div>
         <label class="fld" style="margin-top:14px"><span class="l">Nếu phải hoàn hàng</span>
           <select id="ret">
@@ -323,16 +323,16 @@ const S3=(a,b,c,e,t)=>({tiers:[[.5,a],[1,b],[2,c]],extra:e,time:t});
 const TAR={
   HN_HN:{fast:{tiers:[[2,33000]],extra:3200,time:'12h – 24h'}},
   INP:{fast:S1(28000,33000,1700,'12h – 24h')},
-  CV:{fast:S1(33000,38000,2200,'12h – 24h'),save:S1(25000,29000,1700,'2 – 3 ngày')},
-  LV:{fast:S1(38000,40000,2700,'12h – 24h'),save:S1(25000,29000,1800,'2 – 3 ngày')},
+  CV:{fast:S1(33000,38000,2200,'12h – 24h'),save:S1(25000,29000,1700,'36h – 48h')},
+  LV:{fast:S1(38000,40000,2700,'12h – 24h'),save:S1(25000,29000,1800,'36h – 48h')},
   DN_DN:{fast:S3(28000,28000,33000,1700,'12h – 24h')},
   QT_QT:{fast:S3(28000,28000,33000,1700,'12h – 24h')},
-  HN_DN:{fast:S3(48000,58000,63000,6200,'36h – 40h'),save:S3(43000,48000,53000,4700,'3 – 4 ngày')},
-  X_DN:{fast:S3(43000,48000,53000,5200,'36h – 40h'),save:S3(28000,33000,38000,4200,'3 – 4 ngày')},
-  HN_QT:{fast:S3(43000,43000,48000,4700,'18h – 30h'),save:S3(33000,38000,43000,3700,'2 – 3 ngày')},
-  TH_QT:{fast:S3(33000,38000,40000,2700,'18h – 30h'),save:S3(25000,29000,33000,2200,'2 – 3 ngày')},
-  X_QT:{fast:S3(28000,33000,38000,2200,'12h – 24h'),save:S3(23000,25000,29000,1700,'2 – 3 ngày')},
-  QT_DN:{fast:S1(38000,40000,2700,'12h – 24h'),save:S1(25000,29000,1800,'2 – 3 ngày')}
+  HN_DN:{fast:S3(48000,58000,63000,6200,'36h – 40h'),save:S3(43000,48000,53000,4700,'2 – 3 ngày')},
+  X_DN:{fast:S3(43000,48000,53000,5200,'36h – 40h'),save:S3(28000,33000,38000,4200,'2 – 3 ngày')},
+  HN_QT:{fast:S3(43000,43000,48000,4700,'18h – 30h'),save:S3(33000,38000,43000,3700,'36h – 48h')},
+  TH_QT:{fast:S3(33000,38000,40000,2700,'18h – 30h'),save:S3(25000,29000,33000,2200,'36h – 48h')},
+  X_QT:{fast:S3(28000,33000,38000,2200,'12h – 24h'),save:S3(23000,25000,29000,1700,'36h – 48h')},
+  QT_DN:{fast:S1(38000,40000,2700,'12h – 24h'),save:S1(25000,29000,1800,'36h – 48h')}
 };
 function isPair(a,b,x,y){return (a===x&&b===y)||(a===y&&b===x)}
 function getRoute(a,b){
@@ -357,7 +357,7 @@ function baseFee(t,w,mode){
 /* Xe máy, xe đạp: 8 cột tuyến */
 const XE=[
   {n:'Xe máy đến 110cc',g:'xm',p:[260000,318000,318000,400000,550000,500000,340000,430000]},
-  {n:'Xe máy trên 110cc',g:'xm',p:[318000,375000,375000,500000,650000,600000,440000,490000]},
+  {n:'Xe máy trên 110cc',g:'xm',p:[318000,375000,375000,500000,650000,600000,440000,530000]},
   {n:'Xe máy trên 125cc',g:'xm',p:[375000,433000,433000,575000,750000,600000,550000,580000]},
   {n:'Xe máy trên 150cc',g:'xm',p:[430000,480000,480000,600000,900000,750000,570000,680000]},
   {n:'Xe máy trên 175cc',g:'xm',p:[480000,530000,530000,600000,1050000,800000,590000,730000]},
@@ -454,10 +454,10 @@ function compute(s){
     routeName=`${REG[s.from]} → ${REG[s.to]}`;
     add(row.n,p*s.qty,`${s.qty} × ${money(p)}`);
     freightAmt=p*s.qty;
-    time=col<4?'2 – 3 ngày':'3 – 4 ngày';
+    time=col<4?'36h – 48h':'2 – 3 ngày';
     pickReg=s.from;delReg=s.to;
-    if(row.g==='gate'&&s.gate)add('Phụ thu vé ra vào cửa bến',10000*s.qty,`${s.qty} × 10.000đ`);
-    warn.push('Không áp dụng tại văn phòng Trần Duy Hưng (Hà Nội), Lý Thường Kiệt (Nghệ An) và Lê Duẩn (Hà Tĩnh).');
+    if((row.g==='gate'||row.g==='xm')&&s.gate&&(s.from==='HN'||s.to==='HN'))add('Phụ thu vé ra vào cửa bến (Bưu cục Ngọc Hồi)',10000*s.qty,`${s.qty} × 10.000đ`);
+    warn.push('Không áp dụng tại văn phòng Thanh Xuân (Hà Nội) và Lê Duẩn (Hà Tĩnh).');
     if(row.g!=='bike'&&isPair(s.from,s.to,'DN','TH')&&row.n.includes('Xe máy'))info.push('Xe máy Đà Nẵng gửi Thanh Hóa: trả tại Vinh hoặc Hà Tĩnh, sau đó chuyển tiếp nội bộ.');
     const side=(mode,reg,who)=>{
       if(mode==='home'){
@@ -586,7 +586,7 @@ function updateUI(s){
   $('secPlan').hidden=veh||sp1;$('secW').hidden=veh;
   $('rowEsc').hidden=s.kind!=='normal';
   $('boxMart').hidden=veh;
-  const xg=XE[s.xe]&&XE[s.xe].g;$('boxGate').hidden=!(veh&&xg==='gate');
+  const xg=XE[s.xe]&&XE[s.xe].g;$('boxGate').hidden=!(veh&&(xg==='gate'||xg==='xm')&&(s.from==='HN'||s.to==='HN'));
   $('spHint').textContent=sp1?'Chỉ áp dụng cho VP Ninh Hiệp và VP Đồng Xuân, tuyến Hà Tĩnh, Nghệ An, Thanh Hóa đi Hà Nội và ngược lại.':'Đến 2kg tính theo gói cước thường, mỗi kg tiếp theo tính giá riêng theo tuyến.';
   $('valHint').textContent=veh||sp1?'Không bắt buộc khai giá trị với nhóm hàng này.':'Hàng COD miễn phụ phí khai giá, trừ phần giá trị vượt tiền thu hộ.';
   $('kmP').disabled=!s.offP;$('kmD').disabled=!s.offD;
